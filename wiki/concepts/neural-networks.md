@@ -48,6 +48,8 @@ Está inspirado en las neuronas del cerebro. La clase la define como "un procesa
 
 Si pones neuronas en **varias capas**, la red sí puede aprender XOR. El problema es saber cómo corregir los pesos de las capas de en medio. **Backpropagation** calcula, yendo de la salida hacia atrás, **cuánto contribuyó cada peso al error** (eso es el gradiente, ∂L/∂w). Después, el [descenso de gradiente](gradient-descent.md) corrige cada peso un poquito: `w ← w − η ∂L/∂w`.
 
+En una red 2-2-1 con sigmoides y L = ½(y − t)² se hace así (complemento: AIMA cap. 21–22): (1) se calcula hacia adelante h₁, h₂ y la salida y; (2) la señal de error de la salida es δₒ = (y − t)·y(1 − y); (3) cada neurona oculta recibe δⱼ = δₒ·vⱼ·hⱼ(1 − hⱼ), es decir, el error vuelve por el peso vⱼ que la une con la salida; (4) el gradiente de cada peso es el δ de la neurona a la que llega por lo que entra por ese peso. Ejemplo numérico completo (x = (1, 0), t = 1, todos los z = 0): δₒ = −0.125, δ₁ = −0.0625, δ₂ = +0.03125, y el error baja de 0.125 a 0.094 en un paso. Ver [Practice — non-linear perceptron, Problem 2](../study/practice-unit-5-nonlinear-perceptron.md).
+
 ### 3. SVM (1995): la línea con más espacio
 
 Una SVM también separa dos grupos con una línea (o un plano), como el perceptrón. Pero de todas las líneas posibles elige la que **deja el mayor espacio libre (margen)** entre los dos grupos, como trazar una carretera lo más ancha posible entre dos pueblos. La fórmula está como imagen en la slide; en su forma estándar es: minimizar ½‖w‖² cumpliendo yᵢ(w·xᵢ + b) ≥ 1 (complemento: conocimiento general).
@@ -159,7 +161,8 @@ Probamos otra vez: 1·1 + 1·1 + 1 = 3 > 0 → y = 1. ¡Ahora acierta!
 - Backpropagation **no** actualiza los pesos por sí solo: solo **calcula** los gradientes. Quien actualiza es el descenso de gradiente.
 - Hay **dos convenciones** del perceptrón: salida 0/1 con sesgo (w ← w + η(t − y)x) y salida ±1 con umbral (Δw = c(d − sign(Σxw))x, la de Luger y la slide 8). Di cuál usas. En la de ±1, el error vale 0 o ±2.
 - El perceptrón es de **Frank** Rosenblatt (1958). La slide 7 dice "Mark" por error.
-- XOR se puede resolver **sin** capas ocultas si cambias las entradas (agregando características como x1·x2 o x1² + x2²). Lo que es imposible es resolverlo con **un** perceptrón y las entradas originales.
+- XOR se puede resolver **sin** capas ocultas si cambias las entradas, agregando la característica **x1·x2** (por ejemplo z = x1 + x2 − 2x1x2 − 0.5). Ojo: **x1² + x2² no sirve para XOR**, porque con entradas 0/1 vale lo mismo que x1 + x2 (x² = x) y con ±1 vale siempre 2; esa característica sirve para datos reales con forma de círculo (código GA de clase). Lo que es imposible es resolver XOR con **un** perceptrón y las entradas originales.
+- Con una capa oculta de escalones, XOR = **OR y no AND**: h₁ = OR, h₂ = AND, salida = h₁ − 2h₂ − 0.5 > 0.
 
 ## Relacionado
 
@@ -171,6 +174,7 @@ Probamos otra vez: 1·1 + 1·1 + 1 = 3 > 0 → y = 1. ¡Ahora acierta!
 - [Genetic Algorithms](genetic-algorithms.md)
 - [Transformer and Attention](transformer-and-attention.md)
 - [Practice — computing gradients](../study/practice-unit-5-gradients.md) (ejemplo numérico de la neurona sigmoide y de backprop en una red 1-1-1)
+- [Practice — non-linear perceptron](../study/practice-unit-5-nonlinear-perceptron.md) (backprop completo en una red 2-2-1, XOR con características y con capa oculta, 2 épocas de una neurona sigmoide)
 
 ## Fuentes
 

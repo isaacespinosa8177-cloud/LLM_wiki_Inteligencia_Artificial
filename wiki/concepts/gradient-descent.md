@@ -132,6 +132,7 @@ El dilema del tamaño de paso α es el mismo que con η: muy pequeño → demasi
 - [LLM Pretraining and Alignment](llm-pretraining-and-alignment.md) (θ ← θ − η∇L con miles de millones de pesos)
 - [Machine Learning Paradigms](machine-learning-paradigms.md)
 - [Practice — computing gradients](../study/practice-unit-5-gradients.md) (regla de la cadena, neurona sigmoide, red 1-1-1, característica x1² + x2², resueltos)
+- [Practice — non-linear perceptron](../study/practice-unit-5-nonlinear-perceptron.md) (backpropagation numérico en una red 2-2-1, 2 épocas de una neurona sigmoide)
 
 ## Fuentes
 
