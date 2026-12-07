@@ -3,7 +3,7 @@ title: Intuitive pseudocode cheat sheet
 type: study
 tags: [study, pseudocode, cheat-sheet, generated]
 sources: [book-russell-norvig-aima, book-eiben-smith-evolutionary-computing, slides-02-problem-solving, slides-04-optimization, slides-xx-logic-programming-prolog]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Intuitive pseudocode cheat sheet (Pseudocódigo intuitivo — todo en una página)
 
@@ -655,6 +655,49 @@ Elijo **a₂**. (Si tratara la moneda como un rival y tomara el mínimo, elegir�
 
 ## Unit 3 — Logic and Prolog
 
+### [Knowledge-Based Agents and Inference (Agentes basados en conocimiento e inferencia)](../concepts/knowledge-based-agents-and-inference.md)
+
+> **Idea (ES):** Para saber si una conclusión se deduce de lo que sabes, revisa **todos los mundos posibles** uno por uno (las filas de la tabla de verdad). Si encuentras un mundo donde todo lo que sabes es verdad pero la conclusión es falsa, la conclusión **no** se deduce. Si no encuentras ninguno, sí se deduce.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| KB | lo que el agente sabe: una lista de frases lógicas | knowledge base |
+| α (alfa) | la frase que queremos saber si se deduce | query sentence |
+| símbolo | una letra que es verdadera o falsa, como P o Q | propositional symbol |
+| n | cuántos símbolos distintos hay | number of symbols |
+| modelo | una fila de la tabla de verdad: un valor V/F para cada símbolo | model |
+| 2ⁿ | cuántos modelos hay: con 2 símbolos, 4; con 3, 8 | number of models |
+| KB ⊨ α | "α se deduce de la KB" | KB entails α |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Truth-table entailment check (model checking)*
+
+1. List all symbols that appear in the KB and in α.
+   - *ES:* Haz la lista de todas las letras que aparecen.
+2. Go through every model: every true/false combination of those symbols (2ⁿ rows).
+   - *ES:* Recorre todas las filas de la tabla de verdad, una por una.
+3. In each model, check whether every sentence of the KB is true.
+   - *ES:* En cada fila, mira si **todas** las frases de la KB son verdaderas.
+4. If the KB is true in that model and α is false, return "not entailed".
+   - *ES:* Si encuentras una fila donde la KB es verdad pero α es falsa, ya está: α **no** se deduce (encontraste un contraejemplo).
+5. If no such model exists after checking all rows, return "KB ⊨ α".
+   - *ES:* Si revisaste todas las filas y no hubo contraejemplo, α **sí** se deduce.
+
+**Ejemplo con números:** KB = {P → Q, ¬Q} (Modus Tollens). ¿Se deduce ¬P?
+Símbolos: P, Q → n = 2 → 2² = 4 modelos.
+- P = F, Q = F: P → Q es V y ¬Q es V → la KB es **verdadera**. ¿¬P? Sí, es V. Bien.
+- P = F, Q = V: ¬Q es F → la KB es falsa. No importa.
+- P = V, Q = F: P → Q es F → la KB es falsa. No importa.
+- P = V, Q = V: ¬Q es F → la KB es falsa. No importa.
+La KB solo es verdadera en el primer modelo, y ahí ¬P es verdadera. No hay contraejemplo, así que **KB ⊨ ¬P**: Modus Tollens es correcto.
+
+**Say it in the exam (EN):** "A knowledge-based agent stores sentences in a knowledge base, adds new facts with TELL and queries it with ASK. The KB entails α if α is true in every model in which the KB is true. I can check it by enumerating all 2ⁿ models of the truth table and looking for a model where the KB is true but α is false. Sound rules like Modus Ponens (p, p → q ⊢ q) and Modus Tollens (p → q, ¬q ⊢ ¬p) only derive entailed sentences."
+
+**Dilo así (ES):** "Un agente basado en conocimiento guarda frases en una base de conocimiento, agrega hechos con TELL y pregunta con ASK. La KB implica α si α es verdadera en todos los modelos donde la KB es verdadera. Se comprueba recorriendo los 2ⁿ modelos de la tabla de verdad y buscando uno donde la KB sea verdad y α falsa. Reglas correctas como Modus Ponens y Modus Tollens solo derivan consecuencias lógicas."
+
 ### [Propositional and First-Order Logic (Lógica proposicional y de primer orden)](../concepts/propositional-and-first-order-logic.md)
 
 > **Idea (ES):** La lógica escribe frases que son verdaderas o falsas con símbolos. Para que una computadora razone con ellas, se pasan a un formato estándar llamado **CNF**: una lista de condiciones unidas con "y", donde cada condición es un grupo de opciones unidas con "o". Se logra con 4 pasos fijos: quitar ⇔, quitar ⇒, meter la negación hacia adentro y repartir.
@@ -1289,3 +1332,329 @@ len([_|T], N) :- len(T, N0), N is N0 + 1.
 **Say it in the exam (EN):** "Artificial Bee Colony imitates honeybee foraging. Each food source is a candidate solution. Employed bees try a nearby position for their source; onlooker bees choose good sources more often and improve them too; both exploit. Scout bees replace sources that have not improved after a set number of trials (the limit) with random new ones, which provides exploration. The parameters are the number of food sources, the limit and the maximum number of cycles."
 
 **Dilo así (ES):** "ABC imita a las abejas buscando comida. Cada fuente es una solución. Las empleadas prueban un lugar cercano a su fuente y las observadoras eligen más seguido las fuentes buenas; ambas explotan. Las exploradoras reemplazan las fuentes que no mejoraron después de 'limit' intentos por otras al azar; eso es la exploración. Los parámetros son el número de fuentes, el límite y el máximo de ciclos."
+
+## Unit 5 — Probability and Machine Learning
+
+### [Probability Basics (Fundamentos de probabilidad)](../concepts/probability-basics.md)
+
+> **Idea (ES):** Con la tabla conjunta (qué tan probable es cada pareja de valores) puedes contestar casi cualquier pregunta. Para la probabilidad de **una** cosa, suma su fila o su columna. Para la probabilidad de algo **sabiendo** otra cosa, divide la casilla por el total de lo que sabes.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| X, Y | dos variables aleatorias (por ejemplo, clima y paraguas) | random variables |
+| p_XY(x, y) | la casilla de la tabla: probabilidad de que X = x **y** Y = y a la vez | joint p.m.f. |
+| p_X(x) | probabilidad de X = x sola (total de la fila) | marginal |
+| p_{X\|Y}(x \| y) | probabilidad de X = x **sabiendo** que Y = y | conditional |
+| Σ | "suma todos" | sum |
+| μ | el valor esperado (promedio pesado) | expected value |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Answering questions from a joint table*
+
+1. Check the table: every entry is ≥ 0 and all entries add up to 1.
+   - *ES:* Revisa que ninguna casilla sea negativa y que todas sumen 1.
+2. Marginal: p_X(x) = Σ over y of p_XY(x, y).
+   - *ES:* Para la probabilidad de X sola, suma su fila (todas las y).
+3. Conditional: p_{X|Y}(x | y) = p_XY(x, y) / p_Y(y).
+   - *ES:* Para "X sabiendo Y", divide la casilla por el total de la columna de Y.
+4. Independence test: X and Y are independent if p_XY(x, y) = p_X(x)·p_Y(y) for every cell.
+   - *ES:* Son independientes si **cada** casilla es igual a (total de su fila) × (total de su columna). Basta una casilla que falle para decir que no.
+5. Expected value: μ = Σ p_X(x)·x; variance: σ² = Σ p_X(x)·(x − μ)².
+   - *ES:* Promedio = cada valor por su probabilidad, sumado. Varianza = cada distancia al promedio, al cuadrado, por su probabilidad, sumado.
+
+**Ejemplo con números:** con la tabla de clima y paraguas de arriba:
+- Paso 1: 0.1 + 0.5 + 0.3 + 0.1 = 1.0. La tabla es válida.
+- Paso 2: p_X(lluvia) = 0.3 + 0.1 = 0.4; p_Y(sí) = 0.1 + 0.3 = 0.4.
+- Paso 3: P(lluvia | sí) = 0.3 / 0.4 = 0.75.
+- Paso 4: 0.4 × 0.4 = 0.16 ≠ 0.3, así que **no** son independientes.
+- Paso 5 (con X = 1 si llueve, 0 si hay sol): μ = 0.6·0 + 0.4·1 = 0.4; σ² = 0.6·(0 − 0.4)² + 0.4·(1 − 0.4)² = 0.096 + 0.144 = 0.24.
+
+**Say it in the exam (EN):** "From the joint distribution I get a marginal by summing out the other variable, p_X(x) = Σ_y p_XY(x, y), and a conditional by dividing the joint by the marginal, p(x | y) = p(x, y)/p(y). X and Y are independent if p(x, y) = p(x)p(y) for every pair. The expected value is Σ p(x)·x and the variance Σ p(x)(x − μ)². For continuous variables the sums become integrals of the density, and P(X = a) = 0."
+
+**Dilo así (ES):** "De la distribución conjunta saco la marginal sumando la otra variable, y la condicional dividiendo la conjunta por la marginal. Son independientes si cada casilla es igual al producto de sus marginales. El valor esperado es la suma de cada valor por su probabilidad, y la varianza el promedio de las distancias al cuadrado. En el caso continuo las sumas se vuelven integrales y la probabilidad de un punto exacto es cero."
+
+### [Bayes' Theorem (Teorema de Bayes)](../concepts/bayes-theorem.md)
+
+> **Idea (ES):** Es como un detective con varios sospechosos. Empieza con qué tan sospechoso era cada uno antes (prior), multiplica por qué tan bien encaja cada uno con la pista encontrada (verosimilitud), y al final reparte el 100 % de forma proporcional a esos productos.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| X | la causa que queremos averiguar (por ejemplo, "enfermo" o "sano") | hypothesis / cause |
+| Y | la evidencia que observamos (por ejemplo, "test positivo") | evidence |
+| P(X) | qué tan probable era cada causa **antes** de ver Y | prior |
+| P(Y \| X) | qué tan probable es ver Y **si** la causa es X | likelihood |
+| P(Y) | probabilidad total de ver Y, sumando todas las causas | evidence |
+| P(X \| Y) | qué tan probable es la causa **después** de ver Y | posterior |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+1. Write the prior P(x) for every possible cause x.
+   - *ES:* Anota qué tan probable era cada causa antes de la evidencia.
+2. Write the likelihood P(y | x) of the observed evidence y under every cause.
+   - *ES:* Anota qué tan probable es la evidencia si cada causa fuera la verdadera.
+3. Multiply: score(x) = P(y | x)·P(x) for every cause.
+   - *ES:* Multiplica, para cada causa: verosimilitud × prior.
+4. Normalize: P(y) = Σ score(x), then P(x | y) = score(x) / P(y).
+   - *ES:* Suma todos los productos (eso es P(y)) y divide cada producto por esa suma. Ahora las probabilidades suman 1.
+5. Pick the cause with the highest posterior if a decision is needed.
+   - *ES:* Si hay que decidir, elige la causa con la posterior más alta.
+
+**Ejemplo con números:** P(enfermo) = 0.01, P(sano) = 0.99; P(+ | enfermo) = 0.9, P(+ | sano) = 0.05.
+- Paso 3: score(enfermo) = 0.9 × 0.01 = **0.009**; score(sano) = 0.05 × 0.99 = **0.0495**.
+- Paso 4: P(+) = 0.009 + 0.0495 = 0.0585.
+  P(enfermo | +) = 0.009 / 0.0585 ≈ **0.154** (15.4 %); P(sano | +) = 0.0495 / 0.0585 ≈ 0.846.
+- Paso 5: aun con el test positivo, lo más probable es estar **sano**. Habría que repetir el test.
+
+**Say it in the exam (EN):** "Bayes' theorem reverses a conditional: P(X | Y) = P(Y | X)P(X) / P(Y), that is, posterior = likelihood × prior / evidence, where the evidence P(Y) = Σ_x P(Y | x)P(x) only normalizes. I multiply each prior by its likelihood and divide by the sum. With a 1% prior, 90% sensitivity and a 5% false-positive rate, a positive test gives only about a 15% posterior, because the prior is so low."
+
+**Dilo así (ES):** "El teorema de Bayes da vuelta una condicional: posterior = verosimilitud × prior / evidencia, donde la evidencia es la suma de verosimilitud × prior sobre todas las causas y solo normaliza. Multiplico cada prior por su verosimilitud y divido por la suma. Con una enfermedad del 1 %, un test del 90 % y 5 % de falsos positivos, un positivo da solo cerca de 15 %, porque el prior es muy bajo."
+
+### [Functions of Random Variables and Histogram Equalization (Funciones de variables aleatorias y ecualización de histograma)](../concepts/functions-of-random-variables.md)
+
+> **Idea (ES):** Para mejorar el contraste de una foto oscura, reemplaza cada tono de gris por "qué porcentaje de píxeles es igual o más oscuro que él". Los tonos que estaban todos amontonados quedan repartidos en toda la escala, de negro a blanco.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| k | un nivel de gris (0 = negro, L − 1 = blanco) | gray level |
+| L | cuántos niveles de gris hay (256 en una imagen normal) | number of levels |
+| n_k | cuántos píxeles tienen el nivel k | histogram count |
+| N | el total de píxeles | number of pixels |
+| p(k) = n_k / N | la fracción de píxeles con nivel k | normalized histogram |
+| F(k) | la fracción de píxeles con nivel ≤ k (suma acumulada de p) | c.d.f. |
+| round | redondear al entero más cercano | round |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Histogram equalization of an image (discrete version of g = F_X)*
+
+1. Count the histogram: n_k = number of pixels with gray level k.
+   - *ES:* Cuenta cuántos píxeles hay de cada tono de gris.
+2. Normalize: p(k) = n_k / N.
+   - *ES:* Divide cada conteo por el total de píxeles, para tener fracciones que suman 1.
+3. Accumulate: F(k) = p(0) + p(1) + … + p(k).
+   - *ES:* Calcula la suma acumulada: qué fracción de píxeles es igual o más oscura que el nivel k.
+4. Map every level: new(k) = round((L − 1) · F(k)).
+   - *ES:* El nivel nuevo = (nivel máximo) × (fracción acumulada), redondeado. Así los niveles se reparten en toda la escala.
+5. Replace each pixel's level k by new(k).
+   - *ES:* Cambia cada píxel por su nivel nuevo.
+
+*Inverse transform sampling (the other direction)*
+
+1. Draw u uniformly in (0, 1).
+   - *ES:* Saca un número al azar parejo entre 0 y 1.
+2. Return x = F_X⁻¹(u).
+   - *ES:* Devuelve el valor que deja exactamente esa fracción u a su izquierda.
+
+**Ejemplo con números:** una imagen de 10 píxeles con L = 4 niveles (0–3). Conteos: n = [6, 2, 1, 1] (casi todo oscuro).
+- p = [0.6, 0.2, 0.1, 0.1]; F = [0.6, 0.8, 0.9, 1.0].
+- new(k) = round(3 · F): 3 × 0.6 = 1.8 → **2**; 3 × 0.8 = 2.4 → **2**; 3 × 0.9 = 2.7 → **3**; 3 × 1.0 → **3**.
+- Los 6 píxeles negros (nivel 0) pasan a nivel 2: la imagen se aclara y usa la parte alta de la escala. En la versión discreta el histograma nuevo **no** queda perfectamente plano (los niveles se juntan); solo en la versión continua de la slide sale exactamente uniforme.
+- Muestreo inverso (exponencial, τ = 2): u = 0.5 → x = −2 ln(1 − 0.5) ≈ 1.386.
+
+**Say it in the exam (EN):** "If Y = g(X) with g monotonic, probability is conserved, so f_Y(y) = f_X(g⁻¹(y)) / |g′(g⁻¹(y))|. Choosing g = F_X, the c.d.f. of X, makes Y uniform on (0, 1): that is histogram equalization. In the other direction, x = F_X⁻¹(u) turns uniform samples into samples of X (inverse transform sampling; for the exponential, x = −τ ln(1 − u)). Histogram matching combines both: y = F_Y⁻¹(F_X(x))."
+
+**Dilo así (ES):** "Si Y = g(X) con g monótona, la probabilidad se conserva, y la densidad de Y es la de X en el punto correspondiente dividida por |g′|. Si g es la acumulada de X, Y queda uniforme entre 0 y 1: eso es la ecualización de histograma. Al revés, la acumulada inversa convierte números uniformes en muestras de X. La correspondencia de histogramas combina las dos: y = F_Y⁻¹(F_X(x))."
+
+## IA Generativa (MMIA 6013)
+
+### [Classical Generative Models (Modelos generativos clásicos: de Naive Bayes al LLM)](../concepts/classical-generative-models.md)
+
+> **Idea (ES):** Para inventar una frase con un bigrama, haz como si tuvieras una bolsa de papelitos por cada palabra: en la bolsa de "el" están escritas todas las palabras que en el texto aparecieron después de "el", tantas veces como aparecieron. Saca un papelito, esa es la siguiente palabra, y repite con la bolsa de esa palabra.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| corpus | el texto de entrenamiento, partido en tokens | training text |
+| count(a, b) | cuántas veces la palabra b aparece justo después de a | bigram count |
+| P(b \| a) | probabilidad de que después de a venga b = count(a, b) / (total después de a) | transition probability |
+| x_t | la palabra en la posición t | token at step t |
+| π_k, μ_k | peso y centro del grupo k de un GMM | mixture weight, mean |
+| γ_k(x) | probabilidad de que el punto x venga del grupo k | responsibility |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Generating text with a bigram model*
+
+1. Count every pair of consecutive tokens in the corpus: count(a, b).
+   - *ES:* Recorre el texto y cuenta cuántas veces cada palabra b sigue a cada palabra a.
+2. Turn counts into probabilities: P(b | a) = count(a, b) / Σ_b′ count(a, b′).
+   - *ES:* Divide cada conteo por el total de lo que siguió a "a". Así cada "bolsa" suma 1.
+3. Start from a word x₁.
+   - *ES:* Elige la palabra inicial.
+4. Repeat: sample x_{t+1} from P(· | x_t) and append it.
+   - *ES:* Saca la siguiente palabra al azar de la bolsa de la palabra actual, agrégala y repite. Así funciona un modelo **autorregresivo**: lo generado vuelve a entrar.
+
+*Fitting a GMM with EM*
+
+1. Initialize π_k, μ_k, Σ_k (for example, with K-means).
+   - *ES:* Pon valores iniciales a los grupos (por ejemplo, los de K-means).
+2. E step: for every point, γ_k(x) = π_k N(x | μ_k, Σ_k) / Σ_j π_j N(x | μ_j, Σ_j).
+   - *ES:* Para cada punto, calcula qué tan probable es que venga de cada grupo (Bayes: prior π × verosimilitud N, normalizado).
+3. M step: re-estimate μ_k, Σ_k, π_k as averages weighted by γ_k.
+   - *ES:* Recalcula el centro, la forma y el peso de cada grupo, contando cada punto según su responsabilidad.
+4. Compute the log-likelihood and repeat until it stops improving.
+   - *ES:* Mide qué tan bien explica el modelo los datos y repite hasta que deje de mejorar (puede ser un máximo local).
+
+**Ejemplo con números** (corpus propio): "el gato come . el gato duerme . el perro come ."
+- Conteos después de "el": gato 2, perro 1 → P(gato | el) = 2/3, P(perro | el) = 1/3.
+- Después de "gato": come 1, duerme 1 → 1/2 cada una. Después de "perro": come 1 → P = 1.
+- Generación desde "el": se sortea "gato" (prob. 2/3), luego "duerme" (prob. 1/2), luego "." → "el gato duerme .". La probabilidad de esa frase, dada la palabra inicial "el", es 2/3 × 1/2 × 1 = **1/3**.
+- Problema: "el perro duerme" tiene probabilidad **0**, porque el par (perro, duerme) nunca apareció. La tabla **no generaliza** a pares no vistos.
+
+**Say it in the exam (EN):** "Every generative model defines P(X) and differs in how it factorizes it. The chain rule P(x₁…x_n) = ∏ P(x_t | x_<t) is exact; a bigram model truncates each factor to P(x_t | x_{t−1}), estimated by counting, and generates by sampling the next token and feeding it back. Naive Bayes uses P(Y)∏P(x_i | Y); a GMM uses a hidden discrete latent and is fitted with EM; a VAE uses a continuous latent and maximizes the ELBO. An LLM keeps the exact factorization and learns each factor with a transformer that sees the whole prefix."
+
+**Dilo así (ES):** "Todo modelo generativo define P(X) y se diferencia en cómo la factoriza. La regla del producto es exacta; el bigrama trunca cada factor a la palabra anterior, lo estima contando y genera muestreando la siguiente palabra y realimentándola. Naive Bayes usa P(Y)∏P(xᵢ | Y); el GMM usa una latente discreta oculta y se ajusta con EM; el VAE usa una latente continua y maximiza la ELBO. El LLM mantiene la factorización exacta y aprende cada factor con un transformer que ve todo el prefijo."
+
+### [Transformer and Attention (El transformer y el mecanismo de atención)](../concepts/transformer-and-attention.md)
+
+> **Idea (ES):** Cada palabra pregunta "¿quién me ayuda a entenderme?". Compara su pregunta con la etiqueta de cada palabra anterior, convierte esas comparaciones en porcentajes que suman 100 %, y arma su nuevo significado mezclando el contenido de las otras palabras según esos porcentajes.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| n | cuántos tokens tiene la frase | sequence length |
+| X | la tabla de embeddings: una fila por token | input embeddings |
+| W_q, W_k, W_v | tres matrices de pesos aprendidas en el entrenamiento | projection matrices |
+| Q, K, V | las preguntas, etiquetas y contenidos de todos los tokens (una fila cada uno) | queries, keys, values |
+| d_k | cuántos números tiene cada fila de Q y K | key dimension |
+| Kᵀ | K "acostada" (filas ↔ columnas), para poder multiplicar | transpose |
+| softmax | convierte números en porcentajes positivos que suman 1: e^(sᵢ) / Σⱼ e^(sⱼ) | softmax |
+| −∞ | "menos infinito": tras el softmax, su peso es exactamente 0 | minus infinity |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Scaled dot-product self-attention (with causal mask)*
+
+1. Project the inputs: Q = X·W_q, K = X·W_k, V = X·W_v.
+   - *ES:* Calcula para cada token su pregunta, su etiqueta y su contenido, multiplicando su vector por las tres matrices aprendidas.
+2. Score every pair: S = Q·Kᵀ / √d_k.
+   - *ES:* Puntaje de la palabra i con la palabra j = (pregunta de i · etiqueta de j), dividido por la raíz de d_k para que no sea gigante.
+3. Causal mask: set S[i][j] = −∞ for every j > i.
+   - *ES:* Tapa el futuro: la palabra i no puede mirar a las que vienen después.
+4. Weights: apply softmax to each row of S.
+   - *ES:* Convierte cada fila de puntajes en porcentajes que suman 1 (las casillas tapadas quedan en 0).
+5. Output: Z = weights · V.
+   - *ES:* El nuevo vector de cada palabra = mezcla de los contenidos, cada uno multiplicado por su porcentaje.
+6. Multi-head: repeat steps 1–5 with h different sets of W, concatenate the results and multiply by W^O.
+   - *ES:* Haz lo mismo con varias "cabezas" a la vez, pega los resultados y proyecta una vez más.
+
+**Ejemplo con números** (el ejemplo hecho a mano en clase, sesión 02, p. 17). Tres tokens, d_k = 2:
+Q = [[1,0],[0,1],[1,1]], K = [[1,0],[0,1],[1,0]].
+- Paso 2 (puntajes sin dividir): fila 1 = [1, 0, 1]; fila 2 = [0, 1, 0]; fila 3 = [1, 1, 1]. Divididos por √2 ≈ 1.414.
+- Paso 3: la fila 1 solo ve el token 1; la fila 2 ve los tokens 1 y 2.
+- Paso 4, fila 2: puntajes [0, 1/√2] = [0, 0.707]. e⁰ = 1 y e^0.707 ≈ 2.028, así que los pesos son [1/3.028, 2.028/3.028] = **[0.330, 0.670, 0]**. Sin dividir por √2 habrían sido [0.269, 0.731]: escalar suaviza.
+- Fila 1 = [1, 0, 0] (solo se ve a sí mismo). Fila 3: puntajes iguales [1, 1, 1], así que los pesos son **[0.333, 0.333, 0.333]**, con o sin escalar.
+- Paso 5, con v₁ = [1, 0] y v₂ = [0, 2]: salida del token 2 = 0.330·[1, 0] + 0.670·[0, 2] = **[0.330, 1.340]**. Es una **mezcla**, no una elección.
+
+**Say it in the exam (EN):** "Self-attention projects each token into a query, a key and a value with learned matrices W_q, W_k, W_v. It scores every query against every key with a dot product divided by √d_k, applies a softmax per row to get weights that sum to one, and outputs the weighted sum of the values: softmax(QKᵀ/√d_k)V. The √d_k keeps the softmax from saturating. In a decoder, a causal mask sets future scores to −∞ so each token only sees itself and the past. Multi-head attention runs several of these in parallel. It costs O(n²d) per layer but has O(1) sequential steps, so it parallelizes, unlike an RNN."
+
+**Dilo así (ES):** "La autoatención proyecta cada token en una consulta, una clave y un valor con matrices aprendidas. Compara cada consulta con cada clave con un producto punto dividido por la raíz de d_k, aplica softmax por fila para tener pesos que suman uno, y devuelve la suma de los valores pesada por esos pesos. Dividir por √d_k evita saturar el softmax. En un decodificador, la máscara causal pone −∞ en el futuro. Cuesta O(n²d) por capa, pero se paraleliza, a diferencia de una RNN."
+
+### [LLM Pretraining and Alignment (Preentrenamiento y alineamiento de LLM)](../concepts/llm-pretraining-and-alignment.md)
+
+> **Idea (ES):** Preentrenar es como tapar la siguiente palabra de un libro, adivinarla y corregirse un poquito cada vez que fallas, millones de veces. Alinear es, después, practicar con un profesor que te muestra buenas respuestas y te dice cuál de dos respuestas tuyas es mejor.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| θ (theta) | todos los pesos del modelo | parameters |
+| x_<t | las palabras anteriores (el prefijo) | prefix / context |
+| x_t | la palabra correcta que sigue | target token |
+| P_θ(x_t \| x_<t) | la probabilidad que el modelo le da a la palabra correcta | predicted probability |
+| L | la pérdida: el promedio de −log P_θ(x_t \| x_<t) | cross-entropy loss |
+| ∇_θL | el gradiente: hacia dónde sube la pérdida para cada peso | gradient |
+| η (eta) | la tasa de aprendizaje: el tamaño del paso | learning rate |
+| r_φ | el modelo de recompensa (da puntaje a una respuesta) | reward model |
+| y_w, y_l | respuesta preferida (*winner*) y rechazada (*loser*) | chosen / rejected |
+| π_ref | copia congelada del modelo, para compararse | reference policy |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Pretraining (one step)*
+
+1. Take a batch of text and shift it by one position: each prefix x_<t gets the next token x_t as its label.
+   - *ES:* Toma un pedazo de texto; la etiqueta de cada posición es la palabra que sigue.
+2. Forward pass: compute P_θ(x_t | x_<t) for every position.
+   - *ES:* Pasa el texto por el modelo y mira qué probabilidad le dio a cada palabra correcta.
+3. Loss: L = average of −log P_θ(x_t | x_<t) (cross-entropy).
+   - *ES:* Pérdida = promedio de "menos el logaritmo de esa probabilidad". Si el modelo estaba seguro y acertó, es casi 0; si le dio poca probabilidad, es grande.
+4. Update: θ ← θ − η·∇_θL (zero_grad, backward, step).
+   - *ES:* Peso nuevo = peso viejo − tasa × gradiente. Repite con millones de pedazos de texto.
+
+*Alignment (RLHF)*
+
+1. SFT: fine-tune on (instruction, good answer) demonstrations with the same loss.
+   - *ES:* Sigue entrenando con ejemplos de buenas respuestas, con la misma pérdida.
+2. Collect comparisons: humans choose the better of two answers, y_w over y_l.
+   - *ES:* Personas eligen cuál de dos respuestas es mejor.
+3. Train the reward model so that r_φ(x, y_w) > r_φ(x, y_l).
+   - *ES:* Entrena una red que dé más puntaje a la respuesta preferida.
+4. Optimize the policy with PPO to maximize r_φ minus a KL penalty that keeps it close to π_ref.
+   - *ES:* Ajusta el modelo para sacar más puntaje, pero castigando si se aleja mucho de la versión original.
+5. (DPO instead of 3–4: train directly on the pairs, using the implicit reward β·log(π_θ/π_ref).)
+   - *ES:* DPO se salta el modelo de recompensa y el RL: aprende directamente de los pares.
+
+**Ejemplo con números:**
+- **Pérdida:** el vocabulario es {A, B, C} y el modelo da los logits [2, 1, 0]. Softmax: e² = 7.389, e¹ = 2.718, e⁰ = 1, que suman 11.107, así que las probabilidades son **[0.665, 0.245, 0.090]**. Si la palabra correcta es A: pérdida = −ln(0.665) ≈ **0.41**, perplejidad = e^0.41 ≈ **1.5** (casi no duda). Si la correcta era C: pérdida = −ln(0.090) ≈ 2.41, perplejidad ≈ 11.1.
+- **Sin entrenar** (todas las palabras iguales, sobre 50 257): pérdida = ln(50 257) ≈ 10.8 y perplejidad = 50 257.
+- **Paso de gradiente:** un peso θ = 1.0 con gradiente 0.5 y η = 0.1 pasa a 1.0 − 0.1 × 0.5 = **0.95**.
+- **Bradley-Terry:** con r(y_w) = 2 y r(y_l) = 1, P(y_w preferida) = σ(1) = 1/(1 + e⁻¹) ≈ **0.73**. Con 102 y 101 sale lo mismo: solo importa la diferencia.
+- **GRPO:** 4 respuestas con recompensas [1, 0, 1, 0]. Media 0.5, desviación 0.5, así que las ventajas son [+1, −1, +1, −1]: se refuerzan las correctas y se desalientan las otras.
+
+**Say it in the exam (EN):** "Pretraining is self-supervised maximum likelihood: the label is the next token, the loss is the cross-entropy −log P_θ(x_t | x_<t) averaged over the corpus, perplexity is exp(loss), and gradient descent updates θ ← θ − η∇L. The base model only continues text, so it is aligned: supervised fine-tuning on demonstrations, then preference tuning. RLHF trains a reward model on human comparisons and optimizes the policy with PPO plus a KL penalty to a reference model; DPO removes the reward model and RL, using the implicit reward β log(π_θ/π_ref); Constitutional AI uses written principles and AI feedback."
+
+**Dilo así (ES):** "Preentrenar es máxima verosimilitud auto-supervisada: la etiqueta es el siguiente token, la pérdida es la entropía cruzada, la perplejidad es exp(pérdida) y el descenso de gradiente actualiza los pesos. El modelo base solo continúa texto, así que se alinea: SFT con demostraciones y después ajuste por preferencias. RLHF entrena un modelo de recompensa con comparaciones humanas y optimiza con PPO más una penalización KL; DPO elimina el modelo de recompensa y el RL; Constitutional AI usa principios escritos y retroalimentación de IA."
+
+### [LLM Decoding and Prompting (Decodificación y prompting en LLM)](../concepts/llm-decoding-and-prompting.md)
+
+> **Idea (ES):** Elegir la siguiente palabra es como sacar un papelito de una urna. La temperatura decide qué tan "a favor del favorito" está la urna, y top-k o top-p sacan de la urna los papelitos con opciones absurdas antes de sortear.
+
+**Antes de empezar: qué significa cada cosa**
+
+| Símbolo | Qué es (en simple) | English |
+|---|---|---|
+| logitsᵢ | el puntaje crudo del token i (puede ser negativo) | logits |
+| T | la temperatura (> 0); T = 0 significa "toma el máximo" | temperature |
+| softmax | convierte puntajes en probabilidades: eˢⁱ / Σⱼ eˢʲ | softmax |
+| pᵢ | la probabilidad final del token i | probability |
+| k | cuántos tokens deja top-k | top-k size |
+| p (top-p) | la masa de probabilidad que debe cubrir el núcleo, por ejemplo 0.9 | nucleus threshold |
+| argmax | "el índice del valor más grande" | argmax |
+
+**Pasos** — en inglés (como lo escribes en el examen) y debajo en español (para entender):
+
+*Sampling the next token (temperature + top-k / top-p)*
+
+1. If T = 0, return argmax(logits) (greedy).
+   - *ES:* Si la temperatura es cero, no hay sorteo: devuelve el token con mayor puntaje.
+2. Divide the logits by T: z = logits / T.
+   - *ES:* Divide cada puntaje por T. T < 1 agranda las diferencias; T > 1 las achica.
+3. Top-k (optional): set every z outside the k largest to −∞.
+   - *ES:* (Opcional) Deja solo los k mejores; a los demás les pones "menos infinito".
+4. Probabilities: p = softmax(z).
+   - *ES:* Convierte los puntajes en probabilidades que suman 1 (los −∞ quedan en 0).
+5. Top-p (optional): sort p from largest to smallest, keep the smallest prefix whose sum ≥ p, set the rest to 0 and renormalize.
+   - *ES:* (Opcional) Ordena de mayor a menor, quédate con los primeros hasta juntar al menos p (por ejemplo, 90 %), borra el resto y reparte de nuevo para que sumen 1.
+6. Sample one token from p, append it to the text, and repeat.
+   - *ES:* Sortea un token con esas probabilidades, agrégalo al texto y repite el proceso para la siguiente palabra.
+
+**Ejemplo con números:** tres tokens con logits [2, 1, 0].
+- T = 1: e² = 7.39, e¹ = 2.72, e⁰ = 1 (suma 11.11) → p = **[0.665, 0.245, 0.090]**.
+- T = 0.5 (logits/T = [4, 2, 0]): e⁴ = 54.6, e² = 7.39, e⁰ = 1 (suma 62.99) → p = **[0.867, 0.117, 0.016]**. Se afila.
+- T = 2 (logits/T = [1, 0.5, 0]): 2.72, 1.65, 1 (suma 5.37) → p = **[0.506, 0.307, 0.186]**. Se aplana.
+- Top-p con p = 0.9 sobre T = 1: acumulado 0.665 (< 0.9), luego 0.910 (≥ 0.9), así que quedan 2 tokens. Renormalizado: 0.665/0.910 = **0.731** y 0.245/0.910 = **0.269**; el tercero queda en 0.
+- Top-k con k = 1 es lo mismo que greedy.
+
+**Say it in the exam (EN):** "The model outputs logits; decoding decides the token. Greedy takes the argmax. Temperature divides the logits by T before the softmax: T < 1 sharpens the distribution, T > 1 flattens it, and T = 0 is the greedy branch. Top-k keeps the k most probable tokens; top-p keeps the smallest set whose probability reaches p, so its size adapts. Prompting only changes the prefix: few-shot adds examples without updating weights, chain of thought adds worked reasoning, self-consistency votes over sampled chains, and Tree of Thoughts is a beam search over reasoning steps with the model as a fallible evaluator. None of these change the weights."
+
+**Dilo así (ES):** "El modelo da logits y la decodificación elige el token. Greedy toma el máximo. La temperatura divide los logits por T antes del softmax: T menor que 1 afila, mayor que 1 aplana, y T = 0 es greedy. Top-k deja los k más probables; top-p deja el grupo mínimo que suma p, así que su tamaño se adapta. El prompting solo cambia el prefijo: few-shot da ejemplos sin cambiar pesos, chain of thought muestra el razonamiento, self-consistency vota entre varias cadenas y Tree of Thoughts es una búsqueda en haz con el modelo como evaluador que se equivoca."

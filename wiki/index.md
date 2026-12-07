@@ -1,6 +1,6 @@
 # Index — Inteligencia Artificial Wiki
 
-Catalog of every page. The LLM reads this first when answering a question and updates it on every ingest. Pages: 73 · Sources ingested: 11 of 14 in full + book chapters (AIMA 2–6, Eiben & Smith 3–5) · Last update: 2026-10-01.
+Catalog of every page. The LLM reads this first when answering a question and updates it on every ingest. Pages: 93 · Sources ingested: 19 of 22 in full + book chapters (AIMA 2–6, Eiben & Smith 3–5) · Includes the companion course MMIA 6013 (IA Generativa) · Last update: 2026-12-07.
 
 ## Start here
 
@@ -17,6 +17,15 @@ Catalog of every page. The LLM reads this first when answering a question and up
 - [Slides 03 — Intelligent Agents](sources/slides-03-intelligent-agents.md) — agent function, rationality, PEAS, environments, agent types.
 - [Slides 04 — Optimization](sources/slides-04-optimization.md) — evolutionary computation, GA, PSO, ACO, ABC.
 - [Slides XX — Logic Programming with Prolog](sources/slides-xx-logic-programming-prolog.md) — Horn clauses to SWI-Prolog, N-Queens, Lab 01.
+- [Slides 05 — Knowledge, Reasoning, and Planning](sources/slides-05-knowledge-reasoning-planning.md) — KB with TELL/ASK, models, entailment, inference rules, Prolog refresher (no planning content).
+- [Slides 06 — Probabilistic Reasoning](sources/slides-06-probabilistic-reasoning.md) — random variables, joint/marginal/conditional, Bayes, LLN/CLT, histogram equalization (equations read from images).
+- [Slides 07 — Introduction to Machine Learning](sources/slides-07-introduction-to-machine-learning.md) — supervised/unsupervised/RL, Luger's perceptron rule, XOR, deep learning, CV and NLP.
+
+**Slides — IA Generativa (MMIA 6013, another course by the same instructor)**
+- [Session 01 — Bayes: from discriminative to generative](sources/slides-genai-01-bayes-generative-discriminative.md) — P(X) vs. P(Y|X), Ng & Jordan, Naive Bayes, GMM, HMM, VAE, autoregression.
+- [Session 02 — The transformer](sources/slides-genai-02-transformer.md) — EM vs. VAE, tokens/BPE, softmax(QKᵀ/√d_k)V, causal mask, multi-head, decoder-only.
+- [Session 03 — Pretraining and alignment](sources/slides-genai-03-pretraining-alignment.md) — cross-entropy, perplexity, SFT, RLHF, DPO, Constitutional AI, GRPO.
+- [Session 04 — Inference and prompting](sources/slides-genai-04-inference-prompting.md) — temperature, top-k/top-p, few-shot, CoT, self-consistency, ToT vs. A\*, JSON schemas, cost, reasoning effort.
 
 **Papers**
 - [Kennedy & Eberhart 1995 — PSO](sources/paper-kennedy-eberhart-1995-pso.md) — how a flocking simulation became an optimizer.
@@ -31,13 +40,15 @@ Catalog of every page. The LLM reads this first when answering a question and up
 **Code**
 - [Class optimization scripts](sources/code-class-optimization.md) — gradient descent and simulated annealing (with 2 bugs noted).
 - [Prolog examples (01_Code)](sources/code-prolog-examples.md) — family, factorial, fibonacci, lists, BST, queens.
+- [GA-trained perceptron](sources/code-class-ga-perceptron.md) — a binary GA finds w1, w2, b by minimizing misclassifications; x1²+x2² feature for non-linear data.
+- [IA Generativa notebooks](sources/code-ia-generativa-notebooks.md) — ungraded GPT-2 support notebooks: attention heads (indirect object) and temperature/top-k/top-p.
 
 ## Concepts
 
 **Unit 1 — Foundations and agents**
 - [What Is AI?](concepts/what-is-ai.md) — definitions of intelligence, Turing Test, Dartmouth, four approaches.
 - [History of AI](concepts/history-of-ai.md) — merged timeline of every date in the course.
-- [Neural Networks](concepts/neural-networks.md) — perceptron, backprop, SVM, deep learning.
+- [Neural Networks](concepts/neural-networks.md) — perceptron (0/1 and Luger's ±1 rule), XOR proof, backprop, SVM, deep learning, CNN/RNN, GA-trained perceptron.
 - [Statistical vs. Causal Models](concepts/statistical-vs-causal-models.md) — formal vs. statistical models; Pearl's causal DAGs.
 - [Intelligent Agents](concepts/intelligent-agents.md) — agent function vs. program, rationality, PEAS.
 - [Task Environments](concepts/task-environments.md) — six environment dimensions, course problems classified.
@@ -59,6 +70,7 @@ Catalog of every page. The LLM reads this first when answering a question and up
 - [N-Queens](concepts/n-queens.md) — Prolog and Python versions; generate-and-test vs. test-as-you-go.
 
 **Unit 3 — Logic and Prolog**
+- [Knowledge-Based Agents and Inference](concepts/knowledge-based-agents-and-inference.md) — KB, TELL/ASK, models, satisfiable/valid, entailment, Modus Ponens/Tollens, truth-table check.
 - [Propositional and First-Order Logic](concepts/propositional-and-first-order-logic.md) — syntax, CNF, decidability.
 - [Horn Clauses and Backward Chaining](concepts/horn-clauses-and-backward-chaining.md) — rules, facts, goals; Criminal(West).
 - [Unification](concepts/unification.md) — substitutions, occurs check.
@@ -79,6 +91,19 @@ Catalog of every page. The LLM reads this first when answering a question and up
 - [Ant Colony Optimization](concepts/ant-colony-optimization.md) — τ^α η^β, evaporation, TSP.
 - [Artificial Bee Colony](concepts/artificial-bee-colony.md) — employed, onlooker and scout bees.
 
+**Unit 5 — Probability and Machine Learning**
+- [Probability Basics](concepts/probability-basics.md) — p.m.f./p.d.f./c.d.f., joint, marginal, conditional, independence, E[X], variance, LLN, CLT.
+- [Bayes' Theorem](concepts/bayes-theorem.md) — posterior ∝ likelihood × prior; base-rate trap (1% disease → 15%).
+- [Functions of Random Variables and Histogram Equalization](concepts/functions-of-random-variables.md) — f_Y = f_X(g⁻¹)/|g′|, g = F_X, inverse transform sampling, histogram matching.
+- [Machine Learning Paradigms](concepts/machine-learning-paradigms.md) — supervised, unsupervised, reinforcement, self-supervised; overfitting.
+
+**IA Generativa (MMIA 6013)**
+- [Generative vs. Discriminative Models](concepts/generative-vs-discriminative-models.md) — Bishop's three approaches, Ng & Jordan's two regimes, what P(X) buys.
+- [Classical Generative Models](concepts/classical-generative-models.md) — Naive Bayes, GMM + EM, bigram/Markov, HMM, VAE, autoregressive LLM.
+- [Transformer and Attention](concepts/transformer-and-attention.md) — tokens, Q/K/V, √d_k, causal mask, multi-head, positions, decoder-only; worked 3-token example.
+- [LLM Pretraining and Alignment](concepts/llm-pretraining-and-alignment.md) — cross-entropy, perplexity, SFT, RLHF, DPO, Constitutional AI, GRPO.
+- [LLM Decoding and Prompting](concepts/llm-decoding-and-prompting.md) — greedy, temperature, top-k/top-p, few-shot, CoT, self-consistency, ToT vs. A\*, JSON, cost.
+
 ## Assignments
 
 - [Homework 01 — Search Methods, Games and Heuristics](assignments/deber-1-search-problems.md) — official statement, Chess vs. Go, 6 exercises; Sudoku on official boards (naive 335,637 vs. FC 309 assignments). ⚠️ AI agents forbidden.
@@ -87,6 +112,7 @@ Catalog of every page. The LLM reads this first when answering a question and up
 - [Prolog Lab 01 — Family](assignments/prolog-lab-01-family.md) — 24/24 tests pass; review and analysis answers.
 - [Genetic algorithm task](assignments/genetic-algorithm-task.md) — 16-bit GA reaches (−2, 2) at epoch 20.
 - [PSO task](assignments/pso-task.md) — vectorized PSO reaches (−2, 2), f = 10.
+- [IA Generativa — week 1 notebooks](assignments/genai-week-1-notebooks.md) — Naive Bayes/GMM/bigrams, attention in NumPy, temperature/top-p. Statement only. ⚠️ AI policy of MMIA 6013 unknown.
 
 ## Study
 
@@ -98,6 +124,6 @@ Catalog of every page. The LLM reads this first when answering a question and up
 - [Review slide decks](study/review-decks.md) — one Marp/PDF deck per unit (13–15 slides, English + "ES:" tips) ending in self-check questions.
 - [Interactive tools — Exam Drill & Algorithm Lab](study/interactive-tools.md) — browser quiz (61 MCQs, per-unit score, "only my mistakes") and step-through visualizers for search, alpha–beta and PSO/GA/SA/GD.
 - [Quiz bank](study/quiz-bank.md) — the 61 multiple-choice questions behind the quiz and the `quiz` Anki cards (edit here, then rebuild).
-- [Flashcards (Anki deck)](study/flashcards.md) — 239 auto-generated cards (glossary, exam questions, practice, pseudocode, quiz) tagged by unit; how to import.
+- [Flashcards (Anki deck)](study/flashcards.md) — 301 auto-generated cards (glossary, exam questions, practice, pseudocode, quiz) tagged by unit, now including Unit 5 and IA Generativa; how to import.
 - [Exam questions](study/exam-questions.md) — 34 self-test questions with hidden answers.
 - [Errata](study/errata.md) — source contradictions and code bugs to remember.

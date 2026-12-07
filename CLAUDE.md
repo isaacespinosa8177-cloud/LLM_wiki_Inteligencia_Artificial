@@ -21,10 +21,15 @@ README.md            ← human-facing intro: how to use the wiki
 docs/                ← the original pattern document
 raw/                 ← SOURCES. Immutable. Never edit, rename or delete.
   slides/              lecture decks (.pptx)
+  slides/ia-generativa/ session PDFs of MMIA 6013 Generative AI and Agents (companion course,
+                       same instructor; slugs `slides-genai-NN-…`, concepts grouped under
+                       "IA Generativa (MMIA 6013)" in index.md)
   papers/              research papers (.pdf)
   books/               textbooks (.pdf) — very large, ingest chapter by chapter
   code/class/          code handed out in class
   code/prolog_examples/ Prolog programs from the Prolog lecture (01_Code)
+  code/ia-generativa/  MMIA 6013 notebooks: instructor support notebooks + Isaac's activity
+                       notebooks (`*_estudiante_isaac.py`, treat as assignments: §5)
   assignments/         Isaac's own homework, labs and submissions
 wiki/                ← THE WIKI. Owned and written entirely by the LLM.
   index.md             catalog of every page (read this first)

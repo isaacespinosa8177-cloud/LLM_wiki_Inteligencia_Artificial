@@ -3,7 +3,7 @@ title: Gradient Descent
 type: concept
 tags: [optimization, continuous, gradient]
 sources: [code-class-optimization, slides-01-introduction-to-ai, book-russell-norvig-aima]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Gradient Descent (Descenso de gradiente)
 
@@ -129,6 +129,8 @@ El dilema del tamaño de paso α es el mismo que con η: muy pequeño → demasi
 - [Optimization Basics](optimization-basics.md)
 - [Simulated Annealing](simulated-annealing.md)
 - [Neural Networks](neural-networks.md)
+- [LLM Pretraining and Alignment](llm-pretraining-and-alignment.md) (θ ← θ − η∇L con miles de millones de pesos)
+- [Machine Learning Paradigms](machine-learning-paradigms.md)
 
 ## Fuentes
 

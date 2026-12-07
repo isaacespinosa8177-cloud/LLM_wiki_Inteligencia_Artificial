@@ -2,12 +2,12 @@
 title: Neural Networks
 type: concept
 tags: [machine-learning, neural-networks, history]
-sources: [slides-01-introduction-to-ai, paper-kennedy-eberhart-1995-pso, book-russell-norvig-aima]
-updated: 2026-10-07
+sources: [slides-01-introduction-to-ai, slides-07-introduction-to-machine-learning, code-class-ga-perceptron, paper-kennedy-eberhart-1995-pso, book-luger-ai, book-russell-norvig-aima]
+updated: 2026-12-07
 ---
 # Neural Networks (Redes neuronales: perceptrón, backprop, SVM, deep learning)
 
-> **Summary (EN):** The "learning from data" side of AI as shown in the intro lecture. Rosenblatt's perceptron (1958) is an artificial neuron that stores what it learns in its weights. Backpropagation computes how much each weight of a multilayer network contributed to the error, so gradient descent can fix it; this lets networks learn XOR. SVMs (Vapnik, 1995) separate two classes leaving the widest possible gap. Deep learning (Bengio, Hinton, LeCun) uses networks with many layers. PSO can also train network weights.
+> **Summary (EN):** The "learning from data" side of AI as shown in the intro lecture. Rosenblatt's perceptron (1958) is an artificial neuron that stores what it learns in its weights. Backpropagation computes how much each weight of a multilayer network contributed to the error, so gradient descent can fix it; this lets networks learn XOR. SVMs (Vapnik, 1995) separate two classes leaving the widest possible gap. Deep learning (Bengio, Hinton, LeCun) uses networks with many layers trained by gradient descent on a loss; CNNs dominate vision and RNNs/transformers language. PSO or a genetic algorithm can also search for the weights.
 
 > **En palabras simples (ES):** Un perceptrón es una "balanza" que suma las entradas, cada una multiplicada por su importancia (peso). Si la suma pasa de cero, dice "sí" (1); si no, dice "no" (0). Cuando se equivoca, ajusta un poco las importancias para no repetir el error. *(Abajo está el pseudocódigo paso a paso, en inglés y en español.)*
 
@@ -24,6 +24,10 @@ updated: 2026-10-07
 | XOR problem | Problema XOR | Un caso que **no** se separa con una línea recta: un perceptrón solo no lo aprende. |
 | Margin | Margen | El espacio libre entre la línea que separa y los puntos más cercanos (SVM). |
 | Deep learning | Aprendizaje profundo | Redes con muchas capas de neuronas. |
+| Threshold t | Umbral | En la versión de Luger: el valor que la suma debe alcanzar para responder +1. |
+| sign(·) | Función signo | Devuelve +1 si el número es positivo (o cero) y −1 si es negativo. |
+| Multilayer perceptron (MLP) | Perceptrón multicapa | Varias capas de neuronas; con capas ocultas sí aprende XOR. |
+| CNN / RNN | Red convolucional / recurrente | Redes especializadas en imágenes / en secuencias (texto, voz). |
 
 ## Explicación
 
@@ -52,9 +56,50 @@ Una SVM también separa dos grupos con una línea (o un plano), como el perceptr
 
 Las ideas existían desde los años 60. El término "deep learning" aparece en 1986. Bengio, Hinton y LeCun mostraron cómo entrenar redes con **muchas capas** usando versiones mejoradas de backpropagation.
 
-### 5. Conexión con la unidad de optimización
+### 5. La versión de Luger que usa la clase (slides 07, s7–s8)
+
+Las slides 07 copian el texto de Luger §11.2.1. Es el **mismo perceptrón** con otra convención: la salida es **+1 o −1** (no 1 o 0) y, en vez de sesgo, hay un **umbral t**:
+
+- Salida = **+1** si Σxᵢwᵢ ≥ t, y **−1** si Σxᵢwᵢ < t.
+- Regla de aprendizaje: **Δwᵢ = c · (d − sign(Σxᵢwᵢ)) · xᵢ**, donde c es la tasa de aprendizaje y d la salida deseada.
+
+Se lee: "cambio del peso i = tasa × (salida deseada − salida real) × entrada i". Como las salidas son ±1, la diferencia d − salida solo puede valer **0, 2 o −2**:
+
+| Salida real | Deseada d | d − salida | Qué hace con el peso wᵢ |
+|---|---|---|---|
+| igual a d | — | 0 | Nada (acertó). |
+| −1 | +1 | +2 | **Suma** 2cxᵢ (empuja la suma hacia arriba). |
+| +1 | −1 | −2 | **Resta** 2cxᵢ (empuja la suma hacia abajo). |
+
+Ejemplo con números: c = 0.5, x = (1, 1), w = (0, 0), t = 0.5, d = +1. La suma es 0 < 0.5, así que la salida es −1. El error es d − salida = +2, y Δw = 0.5 × 2 × (1, 1) = (1, 1). Ahora la suma es 2 ≥ 0.5 y la salida es +1, como se deseaba.
+
+**Ojo con las letras:** en Luger, **t es el umbral** y **d la respuesta deseada**. En la versión 0/1 de esta página (y del pseudocódigo de abajo), **t es la respuesta correcta** (*target*) y η la tasa. Ver [errata](../study/errata.md).
+
+### 6. Por qué un perceptrón no puede con XOR (s9; Luger p. 459)
+
+Luger lo demuestra con desigualdades. Para que un perceptrón con pesos w₁, w₂ y umbral t calcule XOR, debería cumplir las cuatro filas de la tabla:
+- (1, 1) → 0: w₁ + w₂ < t
+- (1, 0) → 1: w₁ > t
+- (0, 1) → 1: w₂ > t
+- (0, 0) → 0: 0 < t, es decir, t es positivo
+
+Si sumas la segunda y la tercera, w₁ + w₂ > 2t, y como t > 0, eso es mayor que t. Esto contradice la primera. **No hay solución**: XOR no es linealmente separable.
+
+**Historia:** Nils Nilsson (1965) y otros analizaron este límite, y Minsky y Papert, en su libro *Perceptrons* (1969), argumentaron que ninguna red de perceptrones lo superaría. La investigación se movió hacia la IA **simbólica**. La respuesta llegó en los años 80 con los **perceptrones multicapa** entrenados con backpropagation.
+
+### 7. Deep learning, visión y lenguaje (s10–s14)
+
+- **Deep learning:** redes con una capa de entrada, **varias capas ocultas** y una de salida; cada capa recibe la salida de la anterior. Necesita **muchos datos** y se entrena minimizando una **función de pérdida** con [descenso de gradiente](gradient-descent.md).
+- **¿Por qué "profundo"?** (AIMA Fig. 22.1) Un modelo poco profundo, como la regresión lineal, tiene caminos cortos de la entrada a la salida. Una red profunda tiene **caminos de cómputo largos**, y así cada variable puede interactuar con todas las demás.
+- **Una red como grafo de cómputo** (AIMA Fig. 22.3): 2 entradas → 2 neuronas ocultas → 1 salida. Cada neurona multiplica por pesos, suma un sesgo (+1·w₀) y aplica una función de activación g. Backpropagation recorre ese grafo hacia atrás.
+- **Visión por computadora:** las **CNN** (redes convolucionales) aprenden jerarquías de características espaciales (bordes → formas → objetos). Sirven para reconocer imágenes, detectar objetos y segmentar.
+- **Lenguaje natural:** las **RNN** (redes recurrentes) y los **transformers** tienen los mejores resultados en traducción, sentimiento y voz. El transformer se explica en [Transformer and Attention](transformer-and-attention.md).
+
+### 8. Conexión con la unidad de optimización
 
 Los pesos de una red son simplemente **una lista de números**, así que cualquier optimizador puede buscarlos. Kennedy y Eberhart entrenaron con [PSO](particle-swarm-optimization.md) una red pequeña (2 entradas, 3 neuronas ocultas, 1 salida: 13 pesos) para resolver XOR en unas 31 iteraciones, y redes para el conjunto de flores Iris con resultados parecidos a backpropagation.
+
+El curso hace lo mismo con un **algoritmo genético** ([GA-trained perceptron](../sources/code-class-ga-perceptron.md)): cada individuo es una cadena de 24 bits que codifica w1, w2 y b, y la aptitud es **cuántos puntos clasifica mal**. Como la función escalón no tiene derivada útil, el GA es una alternativa natural: solo necesita **evaluar** cada solución. Para datos con forma de círculo, que ninguna recta separa, el código agrega la característica x1² + x2², y así un plano en 3-D separa lo que una recta en 2-D no podía.
 
 ## Pseudocódigo intuitivo (para explicar en el examen)
 
@@ -112,6 +157,9 @@ Probamos otra vez: 1·1 + 1·1 + 1 = 3 > 0 → y = 1. ¡Ahora acierta!
 
 - Un perceptrón **solo** no puede aprender XOR; hace falta al menos una capa oculta y backpropagation.
 - Backpropagation **no** actualiza los pesos por sí solo: solo **calcula** los gradientes. Quien actualiza es el descenso de gradiente.
+- Hay **dos convenciones** del perceptrón: salida 0/1 con sesgo (w ← w + η(t − y)x) y salida ±1 con umbral (Δw = c(d − sign(Σxw))x, la de Luger y la slide 8). Di cuál usas. En la de ±1, el error vale 0 o ±2.
+- El perceptrón es de **Frank** Rosenblatt (1958). La slide 7 dice "Mark" por error.
+- XOR se puede resolver **sin** capas ocultas si cambias las entradas (agregando características como x1·x2 o x1² + x2²). Lo que es imposible es resolverlo con **un** perceptrón y las entradas originales.
 
 ## Relacionado
 
@@ -119,9 +167,15 @@ Probamos otra vez: 1·1 + 1·1 + 1 = 3 > 0 → y = 1. ¡Ahora acierta!
 - [Gradient Descent](gradient-descent.md)
 - [Particle Swarm Optimization](particle-swarm-optimization.md)
 - [Statistical vs. Causal Models](statistical-vs-causal-models.md)
+- [Machine Learning Paradigms](machine-learning-paradigms.md)
+- [Genetic Algorithms](genetic-algorithms.md)
+- [Transformer and Attention](transformer-and-attention.md)
 
 ## Fuentes
 
 - [Slides 01](../sources/slides-01-introduction-to-ai.md), slides 8, 11, 12, 13.
 - [Kennedy & Eberhart 1995](../sources/paper-kennedy-eberhart-1995-pso.md), §3.4 y §5.
-- [AIMA 4e](../sources/book-russell-norvig-aima.md) cap. 19–21 (pendiente de ingestar).
+- [Slides 07](../sources/slides-07-introduction-to-machine-learning.md), slides 7–14 (perceptrón de Luger, XOR, deep learning, CNN, RNN).
+- [Luger 6e](../sources/book-luger-ai.md) §11.2.1, pp. 458–459 (regla Δwᵢ = c(d − sign(Σxᵢwᵢ))xᵢ, Tabla 11.2 de XOR, Nilsson 1965, Minsky & Papert 1969).
+- [GA-trained perceptron](../sources/code-class-ga-perceptron.md) (código de clase).
+- [AIMA 4e](../sources/book-russell-norvig-aima.md) cap. 22 (Figs. 22.1 y 22.3 en las slides 11–12); cap. 19–21 pendientes de ingestar.

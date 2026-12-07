@@ -2,8 +2,8 @@
 title: Prolog
 type: concept
 tags: [logic, prolog, logic-programming]
-sources: [slides-xx-logic-programming-prolog, code-prolog-examples, slides-01-introduction-to-ai, book-luger-ai]
-updated: 2026-10-07
+sources: [slides-xx-logic-programming-prolog, slides-05-knowledge-reasoning-planning, code-prolog-examples, slides-01-introduction-to-ai, book-luger-ai]
+updated: 2026-12-07
 ---
 # Prolog (Programación lógica con Prolog)
 
@@ -32,7 +32,18 @@ updated: 2026-10-07
 
 ### 1. Programar diciendo "qué es verdad"
 
-En Python escribes **pasos** ("haz esto, luego esto"). En Prolog escribes **hechos** y **reglas**, y luego haces **preguntas**. Prolog busca solo cómo responderlas.
+En Python escribes **pasos** ("haz esto, luego esto"). En Prolog escribes **hechos** y **reglas**, y luego haces **preguntas**. Prolog busca solo cómo responderlas. Las slides 05 (s10) lo resumen así: "el programador define una base de conocimiento; **Prolog hace la búsqueda**".
+
+```prolog
+is_animal(dog).   is_animal(cat).              % facts: unconditional truths
+parent(john, mary).   parent(mary, anne).      % (slides 05, s10)
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).   % rule: conditional knowledge
+pet(X) :- is_animal(X).
+?- grandparent(john, Z).    % Z = anne.
+?- pet(X).                  % X = dog ; X = cat.
+```
+
+*(En la slide aparecen `parent(john, mary)` y `parent(charles, anne)`. Para que la consulta dé `Z = anne`, como dice la slide, hace falta `parent(mary, anne)`: aquí se usa ese hecho.)*
 
 ### 2. De la lógica a Prolog: cuatro convenciones (s7)
 
@@ -209,5 +220,6 @@ Pregunta `?- grandparent(hector, Z).`
 ## Fuentes
 
 - [Slides XX](../sources/slides-xx-logic-programming-prolog.md), slides 7–16, 23–24, 28.
+- [Slides 05](../sources/slides-05-knowledge-reasoning-planning.md), slides 10–12 (hechos, reglas, consultas, sintaxis, unificación y backtracking).
 - [Code — Prolog examples](../sources/code-prolog-examples.md).
 - [Luger 6e](../sources/book-luger-ai.md) §14.3; Bratko, *Prolog Programming for AI*.

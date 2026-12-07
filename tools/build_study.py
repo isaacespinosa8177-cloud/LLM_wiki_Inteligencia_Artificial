@@ -95,7 +95,8 @@ def build_pseudocode():
     print(f"wrote {target.relative_to(ROOT)} ({count} algorithms)")
 
 
-UNIT_TAGS = {"1": "unit1-agents", "2": "unit2-search", "3": "unit3-logic", "4": "unit4-optimization"}
+UNIT_TAGS = {"1": "unit1-agents", "2": "unit2-search", "3": "unit3-logic", "4": "unit4-optimization",
+             "5": "unit5-probability-ml"}
 
 
 def md_to_html(text):
@@ -161,7 +162,7 @@ def cards_from_practice(path, tag):
 def cards_from_pseudocode():
     for unit, pages in concept_order():
         m = re.match(r"Unit (\d)", unit)
-        tag = UNIT_TAGS.get(m.group(1), "general") if m else "general"
+        tag = UNIT_TAGS.get(m.group(1), "general") if m else ("genai" if "MMIA" in unit else "general")
         for page in pages:
             body = section_of(page, PSEUDO_HEADING)
             if not body:

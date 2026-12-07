@@ -2,8 +2,8 @@
 title: Unification
 type: concept
 tags: [logic, prolog, inference]
-sources: [slides-xx-logic-programming-prolog, book-russell-norvig-aima]
-updated: 2026-10-07
+sources: [slides-05-knowledge-reasoning-planning, slides-xx-logic-programming-prolog, book-russell-norvig-aima]
+updated: 2026-12-07
 ---
 # Unification (Unificación)
 
@@ -49,6 +49,22 @@ No hay un lado de "entrada" y otro de "salida": **las variables de los dos lados
 ```
 
 Cómo leerlo: la lista `[1, 2, 3]` se parte en cabeza `H = 1` y cola `T = [2, 3]`; `f(a)` no se iguala con `g(a)` porque los nombres son distintos; y `X = 3 + 4` guarda la **expresión** "3+4", no el número 7.
+
+### 2b. Practica: la tabla "Unify?" (slides 05, s13)
+
+La slide 05 repite las reglas como tres casos: (1) **la misma constante** → sustitución vacía {}; (2) **una variable** se liga a cualquier término, y si ya tenía un valor, ese valor debe unificar; (3) **dos términos compuestos** necesitan el mismo functor (nombre), la misma aridad (cantidad de argumentos) y que todos los argumentos unifiquen. Trae siete pares sin resolver. Estas son las respuestas:
+
+| Par | ¿Unifica? | Sustitución / por qué |
+|---|---|---|
+| `a` ↔ `a` | Sí | {} (la misma constante) |
+| `X` ↔ `john` | Sí | {X = john} |
+| `f(X, b)` ↔ `f(a, b)` | Sí | {X = a} |
+| `f(X, Y)` ↔ `f(a, b)` | Sí | {X = a, Y = b} |
+| `f(X, X)` ↔ `f(a, b)` | **No** | X tendría que ser `a` **y** `b` a la vez |
+| `g(X)` ↔ `f(X)` | **No** | Functores distintos (g ≠ f) |
+| `f(a)` ↔ `f(a, b)` | **No** | Aridades distintas (1 ≠ 2) |
+
+Prolog usa la unificación en un ciclo con **backtracking** (s12): intenta unificar la consulta con la cabeza de cada cláusula, de arriba hacia abajo; si lo logra, sustituye y prueba el cuerpo; si el cuerpo falla, **deshace** la sustitución y prueba la siguiente cláusula; si ninguna unifica, la consulta falla.
 
 ### 3. ¿Para qué sirve?
 
@@ -112,4 +128,5 @@ Otro ejemplo: p(X, X) con p(a, b) → X = a y luego X = b → **falla**: X no pu
 ## Fuentes
 
 - [Slides XX](../sources/slides-xx-logic-programming-prolog.md), slides 14, 16.
+- [Slides 05](../sources/slides-05-knowledge-reasoning-planning.md), slides 12–13 (unificación, MGU, ciclo con backtracking, tabla "Unify?").
 - [AIMA 4e](../sources/book-russell-norvig-aima.md) §9.2.

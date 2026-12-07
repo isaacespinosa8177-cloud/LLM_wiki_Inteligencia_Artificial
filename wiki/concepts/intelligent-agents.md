@@ -3,7 +3,7 @@ title: Intelligent Agents
 type: concept
 tags: [agents, rationality, peas]
 sources: [slides-03-intelligent-agents, book-russell-norvig-aima]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Intelligent Agents (Agentes inteligentes)
 
@@ -167,6 +167,8 @@ flowchart LR
 - [State Representation](state-representation.md)
 - [Problem Formulation](problem-formulation.md) — el agente de resolución de problemas
 - [What Is AI?](what-is-ai.md)
+- [Knowledge-Based Agents and Inference](knowledge-based-agents-and-inference.md) — el agente lógico (TELL/ASK)
+- [Machine Learning Paradigms](machine-learning-paradigms.md) — el agente que aprende por refuerzo
 
 ## Fuentes
 

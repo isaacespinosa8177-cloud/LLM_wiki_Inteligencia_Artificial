@@ -3,7 +3,7 @@ title: Local Search and Hill Climbing
 type: concept
 tags: [optimization, local-search, hill-climbing, search]
 sources: [book-russell-norvig-aima, code-class-optimization]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Local Search and Hill Climbing (Búsqueda local y ascenso de colinas)
 
@@ -162,6 +162,7 @@ Estados 1–3: subida hasta un **máximo local** (cima pequeña); 5–7: **hombr
 - [Gradient Descent](gradient-descent.md)
 - [N-Queens](n-queens.md)
 - [Constraint Satisfaction Problems](constraint-satisfaction-problems.md) (min-conflicts)
+- [LLM Decoding and Prompting](llm-decoding-and-prompting.md) (Tree of Thoughts = búsqueda en haz con un LLM)
 
 ## Fuentes
 
