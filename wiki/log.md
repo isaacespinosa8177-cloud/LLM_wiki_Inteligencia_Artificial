@@ -111,3 +111,14 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 - Assignment page [IA Generativa — week 1 notebooks](assignments/genai-week-1-notebooks.md): **statement and concepts only**. The AI-use policy of MMIA 6013 is not in the uploaded material and the slides say the Monday answer is "collected tomorrow", so per CLAUDE.md §5 Isaac's solutions were not reviewed, run or answered. The two GPT-2 notebooks say they are ungraded support material and were summarized (not run: they need torch + a 500 MB download).
 - Errata #10–#15: slides 05 has no planning content despite its title; slides 05 s10 `grandparent` example cannot produce `Z = anne`; slides 06 s16 labels the CLT as LLN; slides 07 "Mark" Rosenblatt; two perceptron conventions (0/1 vs. ±1, letter t); Bishop p. 609 parameter count (corrected by the slide itself).
 - Updated `glossary.md` (+58 terms, 134 total), `people.md` (new sections: probability/ML and MMIA 6013), `overview.md` (Unit 5, companion course, two new cross-unit threads), `index.md`, `study/flashcards.md`, `CLAUDE.md` §1 (new raw folders); `tools/build_study.py` tags `unit5-probability-ml` and `genai`. Regenerated cheat sheet (40 algorithms) and Anki deck (301 cards). Quiz unchanged (no republish needed). Lint: 95 pages, 0 problems.
+
+## [2026-12-07] setup | Study plan for the second test
+- Isaac's second test is in 2 days (cumulative, focused on the new topics). IA Generativa may or may not be included.
+- Created [study/study-plan-test-2.md](study/study-plan-test-2.md): 7 sessions, one chat each (S1 KB agents and propositional logic, S2 Prolog unification, S3 probability, S4 Bayes and functions of r.v., S5 ML and perceptron, S6 optional GenAI, S7 mock exam). Lists the first-test topics that connect directly to the new ones and the ones left out. Includes chat starter prompts.
+- Linked from `index.md`.
+
+## [2026-12-07] update | Study plan for the second test revised
+- Revised with Isaac: logic and Prolog dropped (already tested); a short search and bio-inspired recap linked to the new topics added; probability and Bayes applied inside ML and GenAI instead of studied on their own; practice at the level of the first test (practice-unit-2/4 format). Slides-06 express session kept as a recommendation (new material).
+
+## [2026-12-07] update | Study plan for the second test — instructor hint
+- The instructor said the test will include a hand-solved **non-linear perceptron**. Plan reordered: S1 gradient descent and computing gradients, S2 non-linear perceptron (sigmoid neuron, 2-2-1 backprop, non-linear features), S3 probability, S4 GA + composite exercises, S5 GenAI express (optional), S6 mock exam.
