@@ -56,4 +56,4 @@ Una conversación nueva por sesión: **(1) repaso conceptual breve → (2) ejerc
 
 [Gradient Descent](../concepts/gradient-descent.md) · [Neural Networks](../concepts/neural-networks.md) · [GA perceptron](../sources/code-class-ga-perceptron.md) · [Genetic Algorithms](../concepts/genetic-algorithms.md) · [Probability](../concepts/probability-basics.md) · [Bayes](../concepts/bayes-theorem.md) · [Functions of r.v.](../concepts/functions-of-random-variables.md) · [ML Paradigms](../concepts/machine-learning-paradigms.md) · [Pretraining (entropía cruzada)](../concepts/llm-pretraining-and-alignment.md) · [Transformer](../concepts/transformer-and-attention.md) · [Decoding](../concepts/llm-decoding-and-prompting.md)
 
-> Nota: la wiki todavía no tiene un ejemplo numérico de backpropagation ni de la neurona sigmoide. Las sesiones S1 y S2 lo van a crear y guardar.
+> Nota: **S1 hecha (2026-12-07)** → [Practice — computing gradients](practice-unit-5-gradients.md): neurona sigmoide, cadena en una red 1-1-1 y característica x1² + x2², resueltos. Falta el ejemplo numérico de la red 2-2-1 con backpropagation (S2).
