@@ -170,6 +170,7 @@ Probamos otra vez: 1·1 + 1·1 + 1 = 3 > 0 → y = 1. ¡Ahora acierta!
 - [Machine Learning Paradigms](machine-learning-paradigms.md)
 - [Genetic Algorithms](genetic-algorithms.md)
 - [Transformer and Attention](transformer-and-attention.md)
+- [Practice — computing gradients](../study/practice-unit-5-gradients.md) (ejemplo numérico de la neurona sigmoide y de backprop en una red 1-1-1)
 
 ## Fuentes
 

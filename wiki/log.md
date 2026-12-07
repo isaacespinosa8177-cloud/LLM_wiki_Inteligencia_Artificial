@@ -122,3 +122,8 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 
 ## [2026-12-07] update | Study plan for the second test — instructor hint
 - The instructor said the test will include a hand-solved **non-linear perceptron**. Plan reordered: S1 gradient descent and computing gradients, S2 non-linear perceptron (sigmoid neuron, 2-2-1 backprop, non-linear features), S3 probability, S4 GA + composite exercises, S5 GenAI express (optional), S6 mock exam.
+
+## [2026-12-07] query | S1 — computing gradients (second-test plan)
+- Study session S1 with Isaac: review of the chain rule, σ′ = y(1 − y), δ = (y − t)·y(1 − y), then four hand exercises covering the three meanings of "non-linear perceptron". Isaac solved all four correctly (answers given in Spanish; English model answers added).
+- Created [study/practice-unit-5-gradients.md](study/practice-unit-5-gradients.md): chain-rule warm-up, sigmoid neuron step (+ cross-entropy bonus), 1-1-1 network chain rule (old vs. new weights trap), neuron with x₃ = x1² + x2² (circular decision boundary). Numbers verified with code. The wiki's first numeric sigmoid-neuron example.
+- Updated: `index.md` (Study), Anki deck 305 cards, [Gradient Descent](concepts/gradient-descent.md) and [Neural Networks](concepts/neural-networks.md) (Relacionado), [study plan](study/study-plan-test-2.md) note; `tools/build_study.py` now turns the Unit 5 practice page into `unit5-probability-ml practice` Anki cards.
