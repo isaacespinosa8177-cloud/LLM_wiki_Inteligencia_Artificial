@@ -3,7 +3,7 @@ title: Simulated Annealing
 type: concept
 tags: [optimization, local-search, stochastic]
 sources: [code-class-optimization, paper-dorigo-1996-ant-system, book-russell-norvig-aima]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Simulated Annealing (Recocido simulado)
 
@@ -154,6 +154,7 @@ flowchart TD
 - [Local Search and Hill Climbing](local-search-hill-climbing.md)
 - [Optimization Basics](optimization-basics.md)
 - [Gradient Descent](gradient-descent.md)
+- [LLM Decoding and Prompting](llm-decoding-and-prompting.md) (la otra "temperatura": T alta = más azar al elegir)
 - [Ant Colony Optimization](ant-colony-optimization.md) (comparado con SA en el paper)
 - [Metaheuristics comparison](../study/metaheuristics-comparison.md)
 

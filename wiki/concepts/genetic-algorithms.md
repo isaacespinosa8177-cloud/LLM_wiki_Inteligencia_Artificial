@@ -3,7 +3,7 @@ title: Genetic Algorithms
 type: concept
 tags: [optimization, evolutionary-computation, genetic-algorithms]
 sources: [slides-04-optimization, paper-holland-1992-genetic-algorithms, book-eiben-smith-evolutionary-computing]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # Genetic Algorithms (Algoritmos genéticos, GA)
 
@@ -252,6 +252,7 @@ flowchart LR
 - [Optimization Basics](optimization-basics.md)
 - [Particle Swarm Optimization](particle-swarm-optimization.md) (comparación)
 - [GA assignment](../assignments/genetic-algorithm-task.md)
+- [GA-trained perceptron](../sources/code-class-ga-perceptron.md) (GA que busca los pesos de un perceptrón)
 - [Metaheuristics comparison](../study/metaheuristics-comparison.md)
 
 ## Fuentes

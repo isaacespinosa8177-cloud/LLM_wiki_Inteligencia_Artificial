@@ -2,8 +2,8 @@
 title: History of AI
 type: concept
 tags: [foundations, history, timeline]
-sources: [slides-01-introduction-to-ai, slides-04-optimization, slides-xx-logic-programming-prolog, paper-holland-1992-genetic-algorithms, paper-kennedy-eberhart-1995-pso, paper-dorigo-1996-ant-system]
-updated: 2026-10-07
+sources: [slides-01-introduction-to-ai, slides-07-introduction-to-machine-learning, slides-04-optimization, slides-xx-logic-programming-prolog, paper-holland-1992-genetic-algorithms, paper-kennedy-eberhart-1995-pso, paper-dorigo-1996-ant-system, slides-genai-01-bayes-generative-discriminative, slides-genai-02-transformer, slides-genai-03-pretraining-alignment]
+updated: 2026-12-07
 ---
 # History of AI (Historia de la IA — línea de tiempo)
 
@@ -41,6 +41,8 @@ updated: 2026-10-07
 | 1958 | **Perceptrón** (Rosenblatt) | Primera neurona artificial que aprende de ejemplos | slides-01 s8 |
 | 1960 | **Fogel**: programación evolutiva | Primera idea de "evolucionar" programas | slides-04 s2 |
 | mediados 60s | **Holland** desarrolla el algoritmo genético | Soluciones que se cruzan y mutan como los genes | Holland 1992 |
+| 1965 | **Nilsson** analiza los límites del perceptrón | No resuelve problemas que no son linealmente separables (XOR) | slides-07 s9, Luger §11.2 |
+| 1969 | **Minsky y Papert**, libro *Perceptrons* | Frena las redes neuronales; la investigación se mueve a la IA simbólica | Luger §11.2 |
 | 1970 | **Rechenberg y Schwefel**: estrategias evolutivas | Evolución para ajustar números reales | slides-04 s2 |
 | 1972 | **Prolog** (Colmerauer y Roussel, Marsella; teoría de Kowalski) | Programar escribiendo hechos y reglas lógicas | slides-XX s8 |
 | 1975 | **Holland**, libro *Adaptation in Natural and Artificial Systems* | Publicación formal de los algoritmos genéticos | slides-04 s2 |
@@ -53,7 +55,15 @@ updated: 2026-10-07
 | 1995 | **PSO** (Kennedy y Eberhart) | Optimización imitando bandadas de pájaros | paper PSO |
 | 1996 | **Ant System / ACO** (Dorigo, Maniezzo, Colorni) | Optimización de rutas imitando hormigas | paper AS |
 | 2000s | **Deep learning** moderno (Bengio, Hinton, LeCun) | Redes con muchas capas que funcionan muy bien | slides-01 s13 |
+| 2001 | **Ng y Jordan**: generativo frente a discriminativo | Con pocos datos gana el generativo; con muchos, el discriminativo | genai-01 p. 8 |
 | 2007 | **Artificial Bee Colony** (Karaboga) | Optimización imitando abejas | slides-04 s16 |
+| 2012–2013 | **AlexNet**; **word2vec** | Las representaciones también se aprenden | genai-01 p. 3 |
+| 2014 | **Atención** (con RNN); **VAE** (Kingma y Welling) | Se abre el cuello de botella del vector único | genai-01 p. 3, genai-02 p. 4 |
+| 2017 | **Transformer** (Vaswani et al.) | Solo atención, sin recurrencia: se paraleliza | genai-02 p. 7 |
+| 2020 | **GPT-3** (175 mil millones de parámetros) | Muestra qué pasa al escalar; aprendizaje *few-shot* | genai-01 p. 3, genai-03 p. 7 |
+| 2022 | **InstructGPT** (RLHF); **Constitutional AI**; **chain of thought** | Los modelos aprenden a seguir instrucciones | genai-03, genai-04 |
+| 2023 | **DPO**; **Tree of Thoughts** | Alinear sin RL; búsqueda sobre razonamientos | genai-03 p. 18, genai-04 p. 15 |
+| 2025 | **DeepSeek-R1** (GRPO) | Recompensas verificables; modelos de razonamiento | genai-03 p. 24 |
 | 2020s | **IA generativa, LLMs, agentes** | Lo que existe hoy (como ChatGPT o Claude) | slides-01 s2 |
 
 ## Explicación
@@ -76,6 +86,8 @@ Además hay un **tercer camino inspirado en la naturaleza**: algoritmos que imit
 - [What Is AI?](what-is-ai.md)
 - [People](../people.md)
 - [Overview](../overview.md)
+- [Transformer and Attention](transformer-and-attention.md)
+- [Neural Networks](neural-networks.md)
 
 ## Fuentes
 

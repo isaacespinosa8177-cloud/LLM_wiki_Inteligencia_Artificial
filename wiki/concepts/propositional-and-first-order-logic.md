@@ -2,8 +2,8 @@
 title: Propositional and First-Order Logic
 type: concept
 tags: [logic, knowledge-representation]
-sources: [slides-xx-logic-programming-prolog, slides-03-intelligent-agents, book-russell-norvig-aima]
-updated: 2026-10-07
+sources: [slides-xx-logic-programming-prolog, slides-05-knowledge-reasoning-planning, slides-03-intelligent-agents, book-russell-norvig-aima]
+updated: 2026-12-07
 ---
 # Propositional and First-Order Logic (Lógica proposicional y de primer orden)
 
@@ -55,7 +55,19 @@ Cada símbolo representa un hecho ("llueve", "hace frío") y se combinan con con
 | A ⇒ B | si A, entonces B | **siempre, excepto** cuando A es verdadera y B falsa |
 | A ⇔ B | A si y solo si B | las dos tienen el mismo valor |
 
-**Su límite:** para decir "todos los humanos son mortales" necesitarías un símbolo por cada persona ("Ana es mortal", "Luis es mortal"…).
+**Su límite** (slides 05, s9): es **decidible** y su significado es claro, pero no escala. No puede hablar de objetos y sus propiedades ("todos los pozos causan brisa"), de relaciones ("John es padre de Mary" exige una proposición por cada par de personas) ni usar cuantificadores ("todo animal tiene corazón"). Para decir "todos los humanos son mortales" necesitarías un símbolo por cada persona ("Ana es mortal", "Luis es mortal"…): con n objetos, n proposiciones.
+
+**Los mismos conectivos en cuatro lenguajes** (slides 05, s5, tabla de Luger):
+
+| Concepto | Lógica | Prolog | Java | Python |
+|---|---|---|---|---|
+| y | ∧ | `,` | `&` | `and` |
+| o | ∨ | `;` | `\|` | `or` |
+| no | ¬ | `\+` | `!` | `not` |
+| si (implicación) | ← | `:-` | `if` | `if` |
+| para todo / existe | ∀ / ∃ | implícitos | con bucles | con bucles |
+
+Qué significa "deducir" (modelos, satisfacible, válido, ⊨) y las reglas Modus Ponens y Modus Tollens se explican en [Knowledge-Based Agents and Inference](knowledge-based-agents-and-inference.md).
 
 ### 3. Lógica de primer orden (FOL)
 
@@ -128,6 +140,7 @@ Ejemplo: `A ∧ B ⇒ C` → `¬(A ∧ B) ∨ C` → `¬A ∨ ¬B ∨ C`. Queda 
 
 ## Relacionado
 
+- [Knowledge-Based Agents and Inference](knowledge-based-agents-and-inference.md)
 - [Horn Clauses and Backward Chaining](horn-clauses-and-backward-chaining.md)
 - [Unification](unification.md)
 - [Prolog](prolog.md)
@@ -136,5 +149,6 @@ Ejemplo: `A ∧ B ⇒ C` → `¬(A ∧ B) ∨ C` → `¬A ∨ ¬B ∨ C`. Queda 
 ## Fuentes
 
 - [Slides XX](../sources/slides-xx-logic-programming-prolog.md), slides 2–3, 7.
+- [Slides 05](../sources/slides-05-knowledge-reasoning-planning.md), slides 5–6 (conectivos y tabla de verdad), 9 (límites).
 - [Slides 03](../sources/slides-03-intelligent-agents.md), slide 2 (viñetas sobre proposiciones).
 - [AIMA 4e](../sources/book-russell-norvig-aima.md) cap. 7–8 (Fig. 7.12 gramática CNF).

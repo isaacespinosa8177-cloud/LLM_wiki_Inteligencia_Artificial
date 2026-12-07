@@ -3,7 +3,7 @@ title: A* Search
 type: concept
 tags: [search, informed-search, a-star]
 sources: [slides-02-problem-solving, book-russell-norvig-aima]
-updated: 2026-10-07
+updated: 2026-12-07
 ---
 # A* Search (Búsqueda A*)
 
@@ -192,6 +192,7 @@ flowchart LR
 - [Uninformed Search](uninformed-search.md) (UCS/Dijkstra)
 - [A* vs Dijkstra assignment](../assignments/astar-vs-dijkstra.md)
 - [Search algorithms comparison](../study/search-algorithms-comparison.md)
+- [LLM Decoding and Prompting](llm-decoding-and-prompting.md) (Tree of Thoughts comparado con A\*: sin g, poda en haz)
 
 ## Fuentes
 
