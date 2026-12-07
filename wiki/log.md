@@ -116,3 +116,6 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 - Isaac's second test is in 2 days (cumulative, focused on the new topics). IA Generativa may or may not be included.
 - Created [study/study-plan-test-2.md](study/study-plan-test-2.md): 7 sessions, one chat each (S1 KB agents and propositional logic, S2 Prolog unification, S3 probability, S4 Bayes and functions of r.v., S5 ML and perceptron, S6 optional GenAI, S7 mock exam). Lists the first-test topics that connect directly to the new ones and the ones left out. Includes chat starter prompts.
 - Linked from `index.md`.
+
+## [2026-12-07] update | Study plan for the second test revised
+- Revised with Isaac: logic and Prolog dropped (already tested); a short search and bio-inspired recap linked to the new topics added; probability and Bayes applied inside ML and GenAI instead of studied on their own; practice at the level of the first test (practice-unit-2/4 format). Slides-06 express session kept as a recommendation (new material).
