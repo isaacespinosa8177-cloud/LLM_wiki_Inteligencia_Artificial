@@ -119,3 +119,6 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 
 ## [2026-12-07] update | Study plan for the second test revised
 - Revised with Isaac: logic and Prolog dropped (already tested); a short search and bio-inspired recap linked to the new topics added; probability and Bayes applied inside ML and GenAI instead of studied on their own; practice at the level of the first test (practice-unit-2/4 format). Slides-06 express session kept as a recommendation (new material).
+
+## [2026-12-07] update | Study plan for the second test — instructor hint
+- The instructor said the test will include a hand-solved **non-linear perceptron**. Plan reordered: S1 gradient descent and computing gradients, S2 non-linear perceptron (sigmoid neuron, 2-2-1 backprop, non-linear features), S3 probability, S4 GA + composite exercises, S5 GenAI express (optional), S6 mock exam.
