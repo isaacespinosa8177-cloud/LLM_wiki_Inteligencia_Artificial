@@ -3,7 +3,7 @@ title: Study plan — second test (2 days)
 type: study
 tags: [study, plan, test-2]
 sources: [slides-07-introduction-to-machine-learning, slides-06-probabilistic-reasoning, slides-04-optimization, slides-02-problem-solving, slides-genai-01-bayes-generative-discriminative, slides-genai-02-transformer, slides-genai-03-pretraining-alignment, slides-genai-04-inference-prompting]
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # Study plan — second test (Plan de estudio — segunda prueba)
 
@@ -58,3 +58,4 @@ Una conversación nueva por sesión: **(1) repaso conceptual breve → (2) ejerc
 
 > Nota: **S1 hecha (2026-12-07)** → [Practice — computing gradients](practice-unit-5-gradients.md): neurona sigmoide, cadena en una red 1-1-1 y característica x1² + x2², resueltos. 
 > **S2 hecha (2026-12-07)** → [Practice — non-linear perceptron](practice-unit-5-nonlinear-perceptron.md): perceptrón clásico frente a sigmoide, pasada hacia adelante + backprop de la red 2-2-1, XOR con x1·x2 y con capa oculta (OR y no AND), 2 épocas de una neurona sigmoide y la regla ±1 de Luger. Isaac resolvió los problemas 1–4 bien. Hallazgo: **x1² + x2² no resuelve XOR** con entradas 0/1 (x² = x) ni con ±1 (vale siempre 2); la característica de XOR es x1·x2. Siguiente: S3.
+> **S4 preparada (2026-12-08)** → [Practice — GA for the perceptron + composite](practice-unit-5-ga-perceptron-composite.md): codificar/decodificar el cromosoma de 24 bits, aptitud = errores, una generación a mano (K = 2, cruce en el bit 16, mutación), por qué contar errores no tiene gradiente, GA de 32 bits con x1² + x2² (frontera circular), neurona sigmoide con entropía cruzada leída como probabilidad y la sigmoide como Bayes. Pendiente: que Isaac los intente y corregir. Siguiente: S6 (S5 va en otra conversación).

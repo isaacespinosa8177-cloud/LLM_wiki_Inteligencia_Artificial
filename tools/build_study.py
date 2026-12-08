@@ -237,7 +237,8 @@ def build_anki(quiz_questions=()):
     for n, tag in [("1-agents", "unit1-agents"), ("2-search", "unit2-search"),
                    ("3-logic", "unit3-logic"), ("4-optimization", "unit4-optimization"),
                    ("5-gradients", "unit5-probability-ml"),
-                   ("5-nonlinear-perceptron", "unit5-probability-ml")]:
+                   ("5-nonlinear-perceptron", "unit5-probability-ml"),
+                   ("5-ga-perceptron-composite", "unit5-probability-ml")]:
         cards += list(cards_from_practice(WIKI / "study" / f"practice-unit-{n}.md", tag))
     cards += list(cards_from_pseudocode())
     cards += list(cards_from_quiz(quiz_questions))

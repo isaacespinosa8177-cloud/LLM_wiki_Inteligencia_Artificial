@@ -3,7 +3,7 @@ title: "Code — GA-trained perceptron (1D/2D notebooks)"
 type: source
 tags: [code, python, neural-networks, genetic-algorithms]
 sources: [code-class-ga-perceptron]
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # Code — GA-trained perceptron (Perceptrón entrenado con un algoritmo genético)
 
@@ -47,3 +47,4 @@ Ejemplo: el gen `1 0000110` tiene signo negativo y magnitud 6, así que vale −
 - [Genetic Algorithms](../concepts/genetic-algorithms.md)
 - [EA Selection and Population Management](../concepts/ea-selection-and-population-management.md) (truncamiento y elitismo)
 - [Machine Learning Paradigms](../concepts/machine-learning-paradigms.md)
+- Ejercicios a mano con este código: [Practice — GA for the perceptron + composite](../study/practice-unit-5-ga-perceptron-composite.md)

@@ -3,7 +3,7 @@ title: Genetic Algorithms
 type: concept
 tags: [optimization, evolutionary-computation, genetic-algorithms]
 sources: [slides-04-optimization, paper-holland-1992-genetic-algorithms, book-eiben-smith-evolutionary-computing]
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # Genetic Algorithms (Algoritmos genéticos, GA)
 
@@ -254,6 +254,7 @@ flowchart LR
 - [GA assignment](../assignments/genetic-algorithm-task.md)
 - [GA-trained perceptron](../sources/code-class-ga-perceptron.md) (GA que busca los pesos de un perceptrón)
 - [Metaheuristics comparison](../study/metaheuristics-comparison.md)
+- [Practice — GA for the perceptron + composite](../study/practice-unit-5-ga-perceptron-composite.md) (cromosoma de 24 bits, una generación a mano, GA vs. gradiente)
 
 ## Fuentes
 

@@ -3,7 +3,7 @@ title: Intuitive pseudocode cheat sheet
 type: study
 tags: [study, pseudocode, cheat-sheet, generated]
 sources: [book-russell-norvig-aima, book-eiben-smith-evolutionary-computing, slides-02-problem-solving, slides-04-optimization, slides-xx-logic-programming-prolog]
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 # Intuitive pseudocode cheat sheet (Pseudocódigo intuitivo — todo en una página)
 
