@@ -132,3 +132,7 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 - Study session S2 with Isaac, in Spanish: classic vs. sigmoid perceptron, why XOR needs a hidden layer or a feature, backpropagation in a 2-2-1 network. Isaac solved Problems 1–4 correctly; Problem 5 (Luger ±1) solved in the correction. Numbers verified with code.
 - Created [study/practice-unit-5-nonlinear-perceptron.md](study/practice-unit-5-nonlinear-perceptron.md): same point with step vs. sigmoid neuron; **full forward pass + one backprop step in a 2-2-1 network** (the wiki's first complete numeric backprop example); XOR with x1·x2, the x1² + x2² trap (equals x1 + x2 on 0/1 inputs, constant 2 on ±1) and a step hidden layer (OR and NOT AND); two online epochs of a sigmoid neuron; Luger's ±1 rule.
 - Updated: [Neural Networks](concepts/neural-networks.md) (2-2-1 backprop recipe + numeric example in §2; **fixed** the tip that said x1² + x2² solves XOR; OR/AND tip; Relacionado), [Gradient Descent](concepts/gradient-descent.md) (Relacionado), [study plan](study/study-plan-test-2.md) (S2 done), `index.md` (Study); `tools/build_study.py` now turns the new practice page into `unit5-probability-ml practice` Anki cards (deck: 310 cards). Lint: 98 pages, 0 problems. Quiz unchanged.
+
+## [2026-12-08] query | S5 — Generative AI complete theory guide
+- Isaac asked to switch S5 to theory first (all of sessions 01–04), questions next, exercises later.
+- Created `wiki/study/genai-theory-guide.md` from the full text of the four session PDFs; linked from `index.md`.

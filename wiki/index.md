@@ -118,6 +118,7 @@ Catalog of every page. The LLM reads this first when answering a question and up
 
 - [Intuitive pseudocode cheat sheet](study/intuitive-pseudocode.md) — every algorithm as plain-English steps + "say it in the exam" answer (generated).
 - [Study plan — second test (2 days)](study/study-plan-test-2.md) — 6 one-chat sessions: gradient descent, non-linear perceptron by hand (announced by the instructor), probability, GA + composite exercises, GenAI express, mock exam.
+- [Generative AI — complete theory guide (sessions 01–04)](study/genai-theory-guide.md) — all MMIA 6013 theory in plain Spanish: generative vs. discriminative, classical models, transformer, pretraining/alignment, decoding/prompting; class questions answered, 22 traps.
 - [Study plan — test Thu Oct 8](study/study-plan.md) — day-by-day plan with daily routine and priorities.
 - [Search algorithms comparison](study/search-algorithms-comparison.md) — Unit 2 cheat sheet with real numbers.
 - [Metaheuristics comparison](study/metaheuristics-comparison.md) — Unit 4 cheat sheet.
